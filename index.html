@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>2D Змейка</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="hud">
+      <div class="title">2D Змейка</div>
+      <div class="stats">
+        <span>Счёт: <strong id="score">0</strong></span>
+        <span>Рекорд: <strong id="best">0</strong></span>
+      </div>
+      <div class="help">Управление: стрелки, Пробел - пауза, R - рестарт</div>
+    </div>
+
+    <div id="overlay" class="overlay">
+      <div class="panel">
+        <h1 id="overlay-title">2D Змейка</h1>
+        <p id="overlay-text">Нажми Start, чтобы начать игру</p>
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Переключить тему">
+          Светлая тема
+        </button>
+        <button id="start-button" class="start-btn" type="button">Start</button>
+      </div>
+    </div>
+
+    <canvas id="game-canvas"></canvas>
+    <script src="./main.js"></script>
+  </body>
+</html>

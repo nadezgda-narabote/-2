@@ -1,0 +1,181 @@
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  color-scheme: dark;
+
+  --page-bg: radial-gradient(circle at 20% 10%, #0f1f3f 0%, #040812 60%, #020308 100%);
+  --page-fg: #f1f5ff;
+
+  --hud-bg: rgba(7, 11, 24, 0.56);
+  --hud-border: rgba(255, 255, 255, 0.1);
+  --overlay-bg: rgba(4, 7, 16, 0.55);
+  --panel-bg: rgba(15, 24, 48, 0.78);
+  --panel-border: rgba(255, 255, 255, 0.14);
+
+  --button-fg: #031019;
+  --button-border: rgba(255, 255, 255, 0.3);
+  --button-bg: linear-gradient(135deg, #58d77c, #2dbbff);
+
+  /* Canvas theme vars (read by main.js) */
+  --board-bg-0: #081126;
+  --board-bg-1: #02050c;
+  --board-grid: rgba(120, 150, 255, 0.12);
+}
+
+html[data-theme="light"] {
+  color-scheme: light;
+
+  --page-bg: radial-gradient(circle at 20% 10%, #ffffff 0%, #eaf0ff 55%, #dfe7ff 100%);
+  --page-fg: #0a1020;
+
+  --hud-bg: rgba(255, 255, 255, 0.68);
+  --hud-border: rgba(10, 16, 32, 0.14);
+  --overlay-bg: rgba(240, 244, 255, 0.72);
+  --panel-bg: rgba(255, 255, 255, 0.92);
+  --panel-border: rgba(10, 16, 32, 0.14);
+
+  --button-fg: #071321;
+  --button-border: rgba(10, 16, 32, 0.18);
+  --button-bg: linear-gradient(135deg, #5dd6ff, #7cf1b2);
+
+  --board-bg-0: #f7fbff;
+  --board-bg-1: #dfeaff;
+  --board-grid: rgba(10, 30, 80, 0.12);
+}
+
+html,
+body {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  font-family: Inter, Segoe UI, Roboto, Arial, sans-serif;
+  background: var(--page-bg);
+  color: var(--page-fg);
+}
+
+#game-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.hud {
+  position: fixed;
+  top: 16px;
+  left: auto;
+  right: 16px;
+  z-index: 3;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: flex-end;
+  gap: 14px;
+  padding: 12px 14px;
+  width: min(560px, calc(100vw - 32px));
+  border-radius: 12px;
+  background: var(--hud-bg);
+  backdrop-filter: blur(6px);
+  border: 1px solid var(--hud-border);
+  text-align: right;
+}
+
+.title {
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+}
+
+.theme-toggle {
+  margin-top: 14px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--panel-border);
+  background: color-mix(in oklab, var(--panel-bg) 78%, transparent);
+  color: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.12s ease, filter 0.12s ease, background-color 0.12s ease;
+}
+
+.theme-toggle:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.04);
+}
+
+.theme-toggle:active {
+  transform: translateY(0);
+}
+
+.stats {
+  display: flex;
+  gap: 14px;
+  font-weight: 600;
+  justify-content: flex-end;
+  width: 100%;
+}
+
+.help {
+  margin-left: 0;
+  opacity: 0.8;
+  font-size: 14px;
+  width: 100%;
+}
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 4;
+  display: grid;
+  place-items: center;
+  background: var(--overlay-bg);
+}
+
+.overlay.hidden {
+  display: none;
+}
+
+.panel {
+  width: min(90vw, 460px);
+  padding: 22px;
+  border-radius: 16px;
+  text-align: center;
+  background: var(--panel-bg);
+  border: 1px solid var(--panel-border);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+}
+
+.panel h1 {
+  margin: 0 0 10px;
+  font-size: 34px;
+}
+
+.panel p {
+  margin: 0;
+  font-size: 18px;
+  opacity: 0.9;
+}
+
+.start-btn {
+  margin-top: 16px;
+  padding: 10px 20px;
+  border: 1px solid var(--button-border);
+  border-radius: 10px;
+  background: var(--button-bg);
+  color: var(--button-fg);
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.12s ease, filter 0.12s ease;
+}
+
+.start-btn:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.08);
+}
+
+.start-btn:active {
+  transform: translateY(0);
+}
